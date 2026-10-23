@@ -1,0 +1,16 @@
+# Babel
+
+Translations for .NET: catalogs per area and culture (from code or JSON files), fallback from region to language to the
+default culture, ICU-style placeholders and plurals with CLDR plural rules, a report of keys missing in shipped cultures,
+whole-culture catalogs for clients, an `IStringLocalizer` adapter and text direction.
+
+```csharp
+services.AddBabel(o => { o.DefaultCulture = "en"; o.Cultures = ["en", "et"]; });
+services.AddTranslations("sales", "en", new Dictionary<string, string> { ["sales.due"] = "Due in {count, plural, one {# day} other {# days}}" });
+services.AddTranslationFile("core", "et", File.ReadAllText("core.et.json"));
+services.AddBabelLocalization(); // optional: IStringLocalizer<T> reads Babel
+
+translations.Format("sales.due", "et-EE", new Dictionary<string, object?> { ["count"] = 3 });
+translations.Missing();          // startup validation
+translations.Catalog("et");      // what a client downloads
+```
