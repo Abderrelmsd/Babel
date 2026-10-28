@@ -3,4 +3,7 @@
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.12" />
     <ProjectReference Include="..\src\Babel.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Translations\*.json" LogicalName="babel.%(Filename).json" WithCulture="false" />
+  </ItemGroup>
 </Project>

@@ -114,6 +114,25 @@ public sealed class BabelTests
     }
 
     [Fact]
+    public void Per_resource_keys_read_the_resources_embedded_files_and_fall_back_like_resx()
+    {
+        var provider = Build(s => s.AddTranslationResources(typeof(BabelTests).Assembly).AddBabelLocalization(perResourceKeys: true));
+        var localizer = provider.GetRequiredService<IStringLocalizer<SampleStrings>>();
+        var previous = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("et-EE");
+            Assert.Equal("Salvesta arve", localizer["Save"].Value);
+            Assert.Equal("Hello Mari", localizer["Greeting", "Mari"].Value);   // Estonian missing: English
+            Assert.Equal("Missing", localizer["Missing"].Value);                 // unknown: the name, as .resx did
+            Assert.True(localizer["Missing"].ResourceNotFound);
+            Assert.Contains("Save", localizer.GetAllStrings(true).Select(s => s.Name));
+            Assert.DoesNotContain(localizer.GetAllStrings(true), s => s.Name.StartsWith("sales.", StringComparison.Ordinal));
+        }
+        finally { CultureInfo.CurrentUICulture = previous; }
+    }
+
+    [Fact]
     public void Escaped_braces_and_unknown_placeholders_are_kept()
     {
         Assert.Equal("{literal} {x}", MessageFormat.Format("{{literal}} {x}", CultureInfo.InvariantCulture, _ => (false, null), _ => (false, null)));
@@ -133,3 +152,5 @@ public sealed class BabelTests
         Assert.Throws<FormatException>(() => TranslationFiles.Parse("""{"a":1}"""));
     }
 }
+
+public sealed class SampleStrings;
