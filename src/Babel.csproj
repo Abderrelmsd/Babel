@@ -2,7 +2,7 @@
   <PropertyGroup>
     <RepositoryUrl>https://github.com/Abderrelmsd/Babel</RepositoryUrl>
     <PackageProjectUrl>https://github.com/Abderrelmsd/Babel</PackageProjectUrl>
-    <PackageId>Babel</PackageId>
+    <PackageId>abderrelmsd.Babel</PackageId>
     <Description>Translations: catalogs per area and culture (code or JSON), culture fallback, placeholders and plurals, missing-translation reports, client catalogs, IStringLocalizer and text direction.</Description>
     <PackageTags>dotnet;csharp;localization;i18n;translations;plurals</PackageTags>
     <RootNamespace>Babel</RootNamespace>

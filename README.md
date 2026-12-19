@@ -7,10 +7,10 @@ whole-culture catalogs for clients, an `IStringLocalizer` adapter and text direc
 ## Install
 
 ```bash
-dotnet add package Babel
+dotnet add package abderrelmsd.Babel
 ```
 
-Requires .NET 10. Packages are published to GitHub Packages, so the feed needs signing in: set `GITHUB_USER` and `GITHUB_TOKEN` (a personal access token with `read:packages`) and use the `nuget.config` in this repository as a template.
+Requires .NET 10.
 
 ## Quick start
 
