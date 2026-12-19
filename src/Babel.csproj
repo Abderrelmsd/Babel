@@ -4,6 +4,7 @@
     <PackageProjectUrl>https://github.com/Abderrelmsd/Babel</PackageProjectUrl>
     <PackageId>Babel</PackageId>
     <Description>Translations: catalogs per area and culture (code or JSON), culture fallback, placeholders and plurals, missing-translation reports, client catalogs, IStringLocalizer and text direction.</Description>
+    <PackageTags>dotnet;csharp;localization;i18n;translations;plurals</PackageTags>
     <RootNamespace>Babel</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
