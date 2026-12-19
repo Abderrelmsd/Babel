@@ -7,7 +7,7 @@ whole-culture catalogs for clients, an `IStringLocalizer` adapter and text direc
 ## Install
 
 ```bash
-dotnet add package abderrelmsd.Babel
+dotnet add package Abderrelmsd.Babel
 ```
 
 Requires .NET 10.
