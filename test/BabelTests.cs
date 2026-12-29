@@ -53,6 +53,13 @@ public sealed class BabelTests
     }
 
     [Fact]
+    public void Floating_point_counts_keep_the_number_a_person_means()
+    {
+        Assert.Equal((19.99m, 0.3m, 0.1m), (Decimals.From(19.99), Decimals.From(0.1 + 0.2), Decimals.From(0.1f)));
+        Assert.Equal("Due in 1.5 days", Build().GetRequiredService<ITranslations>().Format("sales.due", "en", new Dictionary<string, object?> { ["count"] = 1.5 }));
+    }
+
+    [Fact]
     public void Formats_positional_and_named_arguments_in_the_culture()
     {
         var t = Build().GetRequiredService<ITranslations>();
