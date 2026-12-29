@@ -187,7 +187,7 @@ internal static class MessageFormat
 
     private static string Plural(string options, object? value, CultureInfo culture, Func<int, (bool, object?)> byIndex, Func<string, (bool, object?)> byName)
     {
-        var number = Convert.ToDecimal(value, CultureInfo.InvariantCulture);
+        var number = value is null ? 0m : Decimals.From(value);
         var choices = new Dictionary<string, string>(StringComparer.Ordinal);
         var i = 0;
         while (i < options.Length)

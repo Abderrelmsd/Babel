@@ -10,7 +10,7 @@ whole-culture catalogs for clients, an `IStringLocalizer` adapter and text direc
 dotnet add package Abderrelmsd.Babel
 ```
 
-Requires .NET 10.
+Requires .NET 11.
 
 ## Quick start
 
